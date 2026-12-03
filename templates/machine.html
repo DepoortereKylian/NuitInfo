@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Machine à sous - Musée du futur</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <main class="machine">
+
+        <h1>🎰 La machine du temps</h1>
+        <p class="description">
+            Tente ta chance et gagne des jetons pour explorer
+            les connaissances du musée !
+        </p>
+
+        <div class="solde">
+            Mes jetons : <span id="jetons">0</span> 🪙
+        </div>
+
+        <div class="rouleaux" aria-label="Résultat de la machine">
+            <div class="rouleau" id="rouleau1">❔</div>
+            <div class="rouleau" id="rouleau2">❔</div>
+            <div class="rouleau" id="rouleau3">❔</div>
+        </div>
+
+        <button id="bouton-jouer">
+            LANCER LA MACHINE
+        </button>
+
+        <p id="message" aria-live="polite">
+            Prêt à tenter ta chance ?
+        </p>
+
+        <section class="historique">
+            <h2>Derniers tirages</h2>
+            <ul id="historique"></ul>
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/machine.js') }}"></script>
+
+</body>
+</html>

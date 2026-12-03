@@ -1,27 +1,54 @@
-from flask import Flask, send_from_directory
 
-from casino import casino_bp
-from casino.engine import load_config
-from config import Config
+from flask import Flask, render_template, jsonify, session
+import secrets
 
-def create_app(test_config=None):
-    app = Flask(__name__, instance_relative_config=True)
-    app.config.from_object(Config)
-    app.config["CASINO_CONFIG"] = load_config()
-    if test_config:
-        app.config.update(test_config)
+app = Flask(__name__)
 
-    app.register_blueprint(casino_bp, url_prefix="/api/casino")
+# À remplacer par une vraie clé secrète avant le déploiement.
+app.secret_key = "cle-secrete-a-changer"
 
-    @app.get("/")
-    def demo():
-        return send_from_directory(app.root_path, "demo.html")
+SYMBOLES = ["🍎", "⭐", "💎", "🚀", "🌙"]
 
-    return app
+GAINS = {
+    ("🍎", "🍎", "🍎"): 5,
+    ("⭐", "⭐", "⭐"): 10,
+    ("💎", "💎", "💎"): 20,
+    ("🚀", "🚀", "🚀"): 15,
+    ("🌙", "🌙", "🌙"): 25,
+}
+
+@app.route("/")
+def accueil():
+    return render_template("machine.html")
 
 
-app = create_app()
+@app.route("/api/balance")
+def balance():
+    if "jetons" not in session:
+        session["jetons"] = 0
+
+    return jsonify({"jetons": session["jetons"]})
+
+
+@app.route("/api/spin", methods=["POST"])
+def spin():
+    if "jetons" not in session:
+        session["jetons"] = 0
+
+    # Le serveur choisit les trois symboles.
+    resultat = tuple(secrets.choice(SYMBOLES) for _ in range(3))
+
+    # Calcul des gains.
+    gain = GAINS.get(resultat, 0)
+
+    session["jetons"] += gain
+
+    return jsonify({
+        "symboles": resultat,
+        "gain": gain,
+        "jetons": session["jetons"]
+    })
 
 
 if __name__ == "__main__":
-    app.run()
+    app.run(debug=True)
