@@ -1,0 +1,10 @@
+#mascotte {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 180px;
+}
+
+#mascotte-avatar img {
+    width: 50px;
+}

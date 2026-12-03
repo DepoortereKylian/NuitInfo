@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mascotte.css') }}">
     <meta charset="utf-8">
     <title>{% block title %}Mon Site{% endblock %}</title>
 </head>
@@ -12,5 +13,7 @@
         {% block content %}
         {% endblock %}
     </main>
+    {% include "mascotte.html" %}
+    <script src="{{ url_for('static', filename='js/mascotte.js') }}"></script>
 </body>
 </html>
