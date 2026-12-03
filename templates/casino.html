@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block titre %}Casino - Musée de 2046{% endblock %}
+
+{% block contenu %}
+<h1>Le casino du musée</h1>
+<p>Page à construire (personne 3) : roue ou cartes, jetons, lien avec les salles.</p>
+
+<div id="casino"></div>
+{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/casino.css') }}">
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/casino.js') }}" defer></script>
+{% endblock %}

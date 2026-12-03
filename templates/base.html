@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Musée de 2046{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/mascotte.css') }}">
+  {% block styles %}{% endblock %}
+</head>
+<body>
+  {# Lien d'accès rapide pour le clavier et les lecteurs d'écran #}
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="container">
+    <nav aria-label="Navigation principale">
+      <ul><li><strong>Musée de 2046</strong></li></ul>
+      <ul>
+        <li><a href="{{ url_for('musee.accueil') }}">Accueil</a></li>
+        <li><a href="{{ url_for('copilote.copilote') }}">Copilote</a></li>
+        <li><a href="{{ url_for('casino.casino') }}">Casino</a></li>
+        <li><a href="{{ url_for('copilote.comment_ca_marche') }}">Comment marche notre copilote ?</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container" id="contenu">
+    {% block contenu %}{% endblock %}
+  </main>
+
+  <footer class="container"><small>Nuit de l'info 2026</small></footer>
+
+  {# La mascotte est ici pour apparaître sur toutes les pages (personne 4) #}
+  {% include "_mascotte.html" %}
+  <script src="{{ url_for('static', filename='js/mascotte.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

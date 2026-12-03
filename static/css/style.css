@@ -1,0 +1,17 @@
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.lien-evitement {
+  position: absolute;
+  left: -999px;
+}
+.lien-evitement:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+  background: var(--pico-background-color);
+  padding: 0.5rem 1rem;
+}

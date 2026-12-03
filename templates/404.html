@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block titre %}Page introuvable{% endblock %}
+
+{% block contenu %}
+<h1>Cette salle n'existe pas (encore)</h1>
+<p>Vos souvenirs du futur s'effacent...
+   <a href="{{ url_for('musee.accueil') }}">Retour à l'accueil</a></p>
+{% endblock %}
