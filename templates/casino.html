@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title>Machine à sous</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='casino.css') }}">
+</head>
+<body>
+    <main class="casino">
+        <section id="machine" class="machine" aria-label="Machine à sous">
+            <div class="balance" aria-label="Argent possédé">
+                <span aria-hidden="true">🪙</span>
+                <output id="solde" aria-live="polite">100</output>
+            </div>
+            <div id="rouleaux" class="reels" aria-label="Résultat du tirage" aria-live="polite">
+                <span class="reel">❔</span>
+                <span class="reel">❔</span>
+                <span class="reel">❔</span>
+            </div>
+
+            <form id="spin-form" class="controls">
+                <div class="bet-control">
+                    <span aria-hidden="true">🪙</span>
+                    <label class="sr-only" for="mise">Mise par tour</label>
+                    <input id="mise" class="bet-input" type="number" min="1" max="100" step="1" value="1" required>
+                </div>
+                <button id="spin-button" class="spin-button" type="submit">
+                    <span class="button-icon" aria-hidden="true">▶</span>
+                    <span>Lancer</span>
+                </button>
+            </form>
+
+            <p id="gain" class="sr-only" aria-live="assertive"></p>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='casino.js') }}" defer></script>
+</body>
+</html>

@@ -1,8 +1,0 @@
-.direnv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.env
-instance/
-*.db
-*.sqlite3
