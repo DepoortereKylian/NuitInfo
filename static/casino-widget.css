@@ -1,0 +1,264 @@
+.casino-widget {
+    --casino-ink: #f7f5ff;
+    --casino-muted: #c5bfd8;
+    --casino-panel: #18142a;
+    --casino-panel-raised: #241e3a;
+    --casino-border: #8d7dc0;
+    --casino-accent: #ffd166;
+    --casino-focus: #7de8ff;
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: clamp(1rem, 4vw, 2rem);
+    overflow: hidden;
+    border: 1px solid var(--casino-border);
+    border-radius: 1rem;
+    background: var(--casino-panel);
+    color: var(--casino-ink);
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.casino-widget *,
+.casino-widget *::before,
+.casino-widget *::after {
+    box-sizing: border-box;
+}
+
+.casino-widget .casino-title {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.35rem, 4vw, 1.8rem);
+}
+
+.casino-widget .casino-wallet,
+.casino-widget .casino-fragments {
+    margin: 0.35rem 0;
+    color: var(--casino-muted);
+}
+
+.casino-widget .casino-token-count {
+    color: var(--casino-accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.casino-widget .casino-reels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.4rem, 2vw, 0.8rem);
+    margin: 1.25rem 0;
+}
+
+.casino-widget .casino-reel {
+    display: grid;
+    min-width: 0;
+    min-height: 5rem;
+    place-items: center;
+    overflow: hidden;
+    border: 2px solid var(--casino-border);
+    border-radius: 0.8rem;
+    background: var(--casino-panel-raised);
+    color: var(--casino-accent);
+    font-size: clamp(2rem, 8vw, 3rem);
+    font-weight: 800;
+}
+
+.casino-widget .casino-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.7rem;
+}
+
+.casino-widget .casino-bet-label,
+.casino-widget .casino-story-label {
+    display: grid;
+    gap: 0.3rem;
+    color: var(--casino-muted);
+}
+
+.casino-widget .casino-bet {
+    width: 9rem;
+    min-height: 2.8rem;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--casino-border);
+    border-radius: 0.45rem;
+    background: #100d1c;
+    color: var(--casino-ink);
+    font: inherit;
+}
+
+.casino-widget .casino-button {
+    min-height: 2.8rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--casino-border);
+    border-radius: 0.5rem;
+    background: var(--casino-panel-raised);
+    color: var(--casino-ink);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.casino-widget .casino-button-primary {
+    border-color: var(--casino-accent);
+    background: var(--casino-accent);
+    color: #1c1425;
+}
+
+.casino-widget .casino-button:disabled,
+.casino-widget .casino-bet:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.casino-widget button:focus-visible,
+.casino-widget input:focus-visible,
+.casino-widget select:focus-visible {
+    outline: 3px solid var(--casino-focus);
+    outline-offset: 3px;
+}
+
+.casino-widget .casino-status,
+.casino-widget .casino-quiz-status,
+.casino-widget .casino-story {
+    min-height: 1.5em;
+    color: var(--casino-muted);
+}
+
+.casino-widget .casino-curator {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1rem 0;
+    padding: 0.85rem;
+    border-radius: 0.6rem;
+    background: var(--casino-panel-raised);
+}
+
+.casino-widget .casino-avatar {
+    flex: 0 0 auto;
+    font-size: 2rem;
+}
+
+.casino-widget .casino-curator-line {
+    margin: 0;
+}
+
+.casino-widget .casino-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.8rem;
+}
+
+.casino-widget .casino-card {
+    display: grid;
+    align-content: start;
+    gap: 0.55rem;
+    padding: 1rem;
+    border: 1px solid var(--casino-border);
+    border-radius: 0.75rem;
+    background: var(--casino-panel-raised);
+}
+
+.casino-widget .casino-card-symbol {
+    font-size: 2.2rem;
+}
+
+.casino-widget .casino-card-name,
+.casino-widget .casino-card-description {
+    margin: 0;
+}
+
+.casino-widget .casino-rarity {
+    color: var(--casino-accent);
+    font-weight: 700;
+}
+
+.casino-widget .casino-story-level {
+    min-height: 2.6rem;
+    padding: 0.4rem;
+    border: 1px solid var(--casino-border);
+    border-radius: 0.4rem;
+    background: #100d1c;
+    color: var(--casino-ink);
+    font: inherit;
+}
+
+.casino-widget .casino-quiz {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--casino-border);
+}
+
+.casino-widget .casino-quiz h3 {
+    margin: 0 0 0.4rem;
+}
+
+.casino-widget .casino-quiz-question {
+    color: var(--casino-muted);
+}
+
+.casino-widget .casino-quiz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.casino-widget .casino-coin-rain {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.casino-widget .casino-coin {
+    position: absolute;
+    top: -2rem;
+    left: calc(var(--casino-coin-index) * 8% + 2%);
+    opacity: 0;
+    font-size: 1.4rem;
+}
+
+.casino-widget.casino-coin-rain-active .casino-coin {
+    animation: casino-coin-fall 1.5s ease-in forwards;
+    animation-delay: calc(var(--casino-coin-index) * 0.04s);
+}
+
+.casino-widget .casino-card-reveal {
+    animation: casino-card-reveal 0.5s ease-out both;
+}
+
+@keyframes casino-coin-fall {
+    0% { transform: translateY(-1rem) rotate(0); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(28rem) rotate(540deg); opacity: 0; }
+}
+
+@keyframes casino-card-reveal {
+    from { transform: rotateY(90deg); opacity: 0; }
+    to { transform: rotateY(0); opacity: 1; }
+}
+
+@media (max-width: 28rem) {
+    .casino-widget .casino-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .casino-widget .casino-bet,
+    .casino-widget .casino-controls .casino-button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .casino-widget *,
+    .casino-widget *::before,
+    .casino-widget *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}

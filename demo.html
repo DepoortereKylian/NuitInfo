@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Démo du widget casino</title>
+    <link rel="stylesheet" href="/static/casino-widget.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 2rem 1rem;
+            background: #100d1c;
+            color: #f7f5ff;
+            font: 1rem/1.5 system-ui, sans-serif;
+        }
+        main { max-width: 52rem; margin: 0 auto; }
+        h1 { font-size: clamp(1.5rem, 5vw, 2.25rem); }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Démonstration autonome du système casino</h1>
+        <p>Jetons fictifs uniquement. Ce widget peut être monté dans le conteneur de votre jeu.</p>
+        <div id="casino-widget"></div>
+    </main>
+    <script src="/static/casino-widget.js"></script>
+    <script>
+        window.casinoDemo = CasinoWidget.mount("#casino-widget", {
+            apiBase: "/api/casino"
+        });
+    </script>
+</body>
+</html>

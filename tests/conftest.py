@@ -5,14 +5,16 @@ from app import create_app
 
 @pytest.fixture
 def app(tmp_path):
-    return create_app(
+    application = create_app(
         {
             "TESTING": True,
-            "SECRET_KEY": "test-key",
-            "SESSION_CACHE_DIR": str(tmp_path / "sessions"),
-            "ANTHROPIC_API_KEY": None,
+            "SECRET_KEY": "test-key-not-for-production",
+            "CASINO_SESSION_DIR": str(tmp_path / "sessions"),
+            "CASINO_CORS_ORIGINS": ["http://localhost:3000"],
+            "ANTHROPIC_API_KEY": "",
         }
     )
+    yield application
 
 
 @pytest.fixture

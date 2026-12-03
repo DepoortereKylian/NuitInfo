@@ -1,36 +1,46 @@
-# Musée des réussites de l’Humanité
+# Système casino intégrable
 
-Une visite interactive des inventions fictives de 2006 à 2046. La Salle des Tirages transforme le hasard en découverte de cartes : les jetons sont fictifs et aucun argent réel n’est utilisé.
+Moteur de tirage configurable, API Flask, widget autonome et Conservateur IA. Les jetons sont fictifs : aucun argent réel ni pari monétaire.
 
-## Lancer la démo en trois commandes
+## Démo locale en trois commandes
+
+Dans PowerShell, à la racine du dépôt :
 
 ```powershell
 python -m pip install -r requirements.txt
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 python -m flask --app app run
 ```
 
-Ouvre ensuite <http://127.0.0.1:5000>. Sans clé Anthropic, le Conservateur utilise ses réponses locales et toutes les pages restent démontrables. Pour activer Claude, ajoute une clé personnelle dans `.env` à `ANTHROPIC_API_KEY`. Ne partage et ne commite jamais ce fichier.
+Ouvre <http://127.0.0.1:5000>. Sans `ANTHROPIC_API_KEY`, les récits et le quiz utilisent leurs textes locaux. La clé Anthropic reste uniquement côté serveur. Remplace la `SECRET_KEY` de démonstration avant tout déploiement.
 
-En production, remplace aussi `SECRET_KEY` par une valeur secrète aléatoire. La valeur fournie sert uniquement au développement local.
+## Intégration dans le jeu 3D en cinq étapes
 
-## Tester
+1. Copie le dossier `casino/`, les deux assets `static/casino-widget.*` et les dépendances dans le serveur Flask du jeu.
+2. Importe et enregistre le blueprint : `from casino import casino_bp` puis `app.register_blueprint(casino_bp, url_prefix="/api/casino")`.
+3. Configure `SECRET_KEY` et `CASINO_CORS_ORIGINS` avec l’origine exacte du jeu ; en HTTPS inter-domaines, configure aussi `SESSION_COOKIE_SAMESITE=None` et `SESSION_COOKIE_SECURE=true`.
+4. Charge `/static/casino-widget.css` et `/static/casino-widget.js`, puis monte le composant : `CasinoWidget.mount("#element", { apiBase: "/api/casino" })`.
+5. Récompense un événement confirmé par le jeu avec `POST /api/casino/reward` et `{"event":"salle_visitee","event_id":"salle-01"}` ; réutiliser le même identifiant ne crédite pas deux fois.
+
+Sans interface, initialise le client avec `CasinoWidget.configure({ apiBase: "/api/casino" })`, puis appelle `await CasinoWidget.getState()` ou `await CasinoWidget.spin(5)`. Les réponses de ces méthodes restent des données JSON que le jeu peut afficher à sa façon. `PlayerState.to_dict()` et `PlayerState.from_dict()` permettent de remplacer le stockage de session par une base de données.
+
+## API
+
+- `GET /api/casino/config` : symboles publics, mise maximale et nombre de fragments par carte.
+- `GET /api/casino/state` : `{ "tokens": 100, "fragments": 0, "collection": {} }`.
+- `POST /api/casino/spin` : `{ "mise": 5 }` ; renvoie les rouleaux, le gain brut, les cartes débloquées et le nouvel état. La mise est débitée côté serveur.
+- `POST /api/casino/reward` : `{ "event": "quiz_reussi", "event_id": "quiz-42" }` ; événement et plafond configurés dans `casino/config.json`.
+- `POST /api/casino/conservateur` : `{"action":"histoire","card_id":"pansement-vivant","niveau":"enfant"}`, `{"action":"question"}` ou `{"action":"reponse","question_id":"…","reponse":true}`. La bonne réponse est conservée et vérifiée côté serveur.
+- `POST /api/casino/easter-egg` : bonus Konami, accordé une seule fois par session.
+
+Un triple 7 déclenche également le bonus secret. Le son reste coupé par défaut ; le widget propose un avatar du Conservateur, et ses animations respectent `prefers-reduced-motion`.
+
+Les erreurs ont la forme `{"error":{"code":"insufficient_tokens","message":"…"}}` et utilisent des codes HTTP `400`, `404`, `409` ou `413`. Les mises non entières, booléennes, négatives, supérieures au solde ou au plafond sont rejetées.
+
+`casino/config.json` définit les identifiants et libellés des symboles, leurs poids, multiplicateurs et raretés, le catalogue de cartes, les jetons de départ, les récompenses et le bonus secret. Le widget récupère les libellés via `/config` et n’impose aucun thème au jeu hôte.
+
+## Tests
 
 ```powershell
 python -m pytest -q
 ```
-
-## Parcours
-
-- Accueil et quatre salles : Santé, Énergie & Climat, Espace, IA & Société.
-- Les visites et la lecture des fiches donnent des jetons une seule fois par session.
-- La Salle des Tirages débite une mise côté serveur. Un alignement débloque une carte ; un tirage manqué donne un fragment. Cinq fragments deviennent une carte commune.
-- Le mini-jeu du Conservateur récompense une bonne réponse. Les appels IA sont limités à des niveaux, cartes et centres d’intérêt validés ; l’échec ou l’absence de clé active le mode local.
-- Ma collection montre les cartes découvertes, les silhouettes restantes, les raretés et la progression des salles.
-- Le Konami code déclenche une pluie de jetons et la carte secrète « Souvenir effacé ».
-
-L’état de jeu est stocké dans une session serveur locale. Les données d’inventions du futur de ce prototype sont fictives.
-
-## Accessibilité
-
-Le site propose un lien d’évitement, une navigation au clavier, des annonces pour les mises à jour, les états de chargement, un mode accessible (contraste renforcé, texte agrandi, animations et sons coupés) et un mode dyslexie. Les sons sont désactivés par défaut. Les animations respectent également `prefers-reduced-motion`.

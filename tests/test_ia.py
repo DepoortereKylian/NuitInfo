@@ -1,87 +1,49 @@
-import sys
-from types import ModuleType
-
-import pytest
-
-from museum.data import INVENTIONS_PAR_ID, SALLES
-from services.ia import (
-    _appeler_claude,
-    proposer_visite,
-    raconter_carte,
-    valider_interets,
-    valider_niveau,
-)
+import casino.ia as ia
+from casino.engine import load_config
 
 
-def test_reponses_locales_fonctionnent_sans_cle(app):
-    invention = INVENTIONS_PAR_ID["coeur-lumiere"]
-    with app.test_request_context("/"):
-        histoire, mode_histoire = raconter_carte(invention, "enfant")
-        visite, mode_visite = proposer_visite(
-            SALLES, ["soins"], ["Le pansement vivant"]
+def test_histoires_fallback_sont_adaptees_au_niveau(app):
+    carte = load_config()["cards"][0]
+    with app.app_context():
+        texte_enfant, mode = ia.raconter_carte(carte, "enfant")
+        texte_expert, mode_expert = ia.raconter_carte(carte, "expert")
+
+    assert carte["name"] in texte_enfant
+    assert carte["year"] and str(carte["year"]) in texte_enfant
+    assert "Repère historique" in texte_expert
+    assert mode == mode_expert == "local"
+
+
+def test_quiz_local_peut_bluffer_sans_reveler_la_verite_au_client(app, monkeypatch):
+    monkeypatch.setattr(ia.secrets, "randbelow", lambda _limite: 1)
+
+    with app.app_context():
+        affirmation, reponse, mode, card_id = ia.creer_question_futur(
+            load_config()["cards"]
         )
 
-    assert "cœur de lumière" in histoire
-    assert mode_histoire == "local"
-    assert "Santé" in visite
-    assert "Le pansement vivant" in visite
-    assert mode_visite == "local"
+    assert affirmation.startswith("« ")
+    assert reponse is False
+    assert mode == "local"
+    assert card_id is None
 
 
-def test_fallback_local_si_le_client_anthropic_echoue(app, monkeypatch):
-    module = ModuleType("anthropic")
-
+def test_erreur_api_claude_utilise_le_fallback_local(app, monkeypatch):
     class ClientEnPanne:
-        def __init__(self, **_options):
+        def __init__(self, **_kwargs):
             self.messages = self
 
-        def create(self, **_options):
+        def create(self, **_kwargs):
             raise TimeoutError("service indisponible")
 
-    module.Anthropic = ClientEnPanne
-    monkeypatch.setitem(sys.modules, "anthropic", module)
+    import anthropic
+
+    monkeypatch.setattr(anthropic, "Anthropic", ClientEnPanne)
     app.config["ANTHROPIC_API_KEY"] = "cle-de-test"
+    carte = load_config()["cards"][0]
 
-    with app.test_request_context("/"):
-        texte, mode = _appeler_claude("test", {}, lambda: "réponse locale")
+    with app.app_context():
+        texte, mode = ia.raconter_carte(carte, "adulte")
 
-    assert texte == "réponse locale"
+    assert carte["name"] in texte
     assert mode == "local"
-
-
-def test_reponse_anthropic_valide_est_utilisee(app, monkeypatch):
-    module = ModuleType("anthropic")
-
-    class ClientValide:
-        def __init__(self, **options):
-            assert options["timeout"] == 8.0
-            self.messages = self
-
-        def create(self, **_options):
-            return type(
-                "Resultat",
-                (),
-                {"content": [type("Bloc", (), {"type": "text", "text": "Récit IA."})()]},
-            )()
-
-    module.Anthropic = ClientValide
-    monkeypatch.setitem(sys.modules, "anthropic", module)
-    app.config["ANTHROPIC_API_KEY"] = "cle-de-test"
-
-    with app.test_request_context("/"):
-        texte, mode = _appeler_claude("test", {}, lambda: "réponse locale")
-
-    assert texte == "Récit IA."
-    assert mode == "ia"
-
-
-def test_validateurs_ia_refusent_entrees_non_autorisees():
-    assert valider_niveau("expert") == "expert"
-    assert valider_interets(["soins", "soins"], {"soins"}) == ["soins"]
-
-    for valeur in ([], "prompt", 42):
-        with pytest.raises(ValueError):
-            valider_niveau(valeur)
-
-    with pytest.raises(ValueError):
-        valider_interets(["instruction arbitraire"], {"soins"})
