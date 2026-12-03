@@ -5,9 +5,9 @@ Une visite interactive des inventions fictives de 2006 à 2046. La Salle des Tir
 ## Lancer la démo en trois commandes
 
 ```powershell
-pip install -r requirements.txt
-cp .env.example .env
-flask run
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+python -m flask --app app run
 ```
 
 Ouvre ensuite <http://127.0.0.1:5000>. Sans clé Anthropic, le Conservateur utilise ses réponses locales et toutes les pages restent démontrables. Pour activer Claude, ajoute une clé personnelle dans `.env` à `ANTHROPIC_API_KEY`. Ne partage et ne commite jamais ce fichier.
@@ -17,7 +17,7 @@ En production, remplace aussi `SECRET_KEY` par une valeur secrète aléatoire. L
 ## Tester
 
 ```powershell
-pytest -q
+python -m pytest -q
 ```
 
 ## Parcours
