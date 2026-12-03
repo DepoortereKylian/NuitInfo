@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Musée 2046 — Les réussites de l’Humanité{% endblock %}
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">2006 — 2046 · UN MUSÉE POUR TOUTES ET TOUS</p>
+    <h1>Les réussites de l’Humanité</h1>
+    <p class="hero-copy">Découvre des inventions qui ont rendu le monde plus juste, plus sain et plus vivant. Chaque carte raconte une idée devenue possible grâce au collectif.</p>
+    <div class="hero-actions">
+        <a class="button button-primary" href="{{ url_for('museum.liste_salles') }}">Explorer les salles</a>
+        <a class="button button-secondary" href="{{ url_for('museum.salle_des_tirages') }}">Visiter la Salle des Tirages</a>
+    </div>
+</section>
+
+<section class="section-block" aria-labelledby="salles-titre">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">QUATRE VOYAGES</p>
+            <h2 id="salles-titre">Choisis ta première salle</h2>
+        </div>
+        <a href="{{ url_for('museum.liste_salles') }}">Voir toutes les salles</a>
+    </div>
+    <div class="room-grid">
+        {% for salle in salles %}
+        <a class="room-card" href="{{ url_for('museum.salle', salle_id=salle.id) }}">
+            <span class="room-emoji" aria-hidden="true">{{ salle.emoji }}</span>
+            <h3>{{ salle.nom }}</h3>
+            <p>{{ salle.description }}</p>
+            <span class="text-link">Entrer dans la salle <span aria-hidden="true">→</span></span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="guide-panel" aria-labelledby="guide-titre">
+    <div class="guide-avatar" aria-hidden="true">🧑‍🚀</div>
+    <div>
+        <p class="eyebrow">TON CONSERVATEUR IA</p>
+        <h2 id="guide-titre">Une visite à ton image</h2>
+        <p>Choisis ce qui t’intéresse. Le Conservateur te proposera un parcours dans le musée. Aucun renseignement personnel n’est demandé.</p>
+        <form id="visite-form" class="interest-form">
+            {% for salle in salles %}
+                {% for interet in salle.interets %}
+                <label class="check-chip">
+                    <input type="checkbox" name="interets" value="{{ interet }}">
+                    <span>{{ interet|replace("-", " ")|capitalize }}</span>
+                </label>
+                {% endfor %}
+            {% endfor %}
+            <button class="button button-primary" type="submit">Créer ma visite</button>
+        </form>
+        <div id="visite-result" class="live-panel" aria-live="polite" aria-atomic="true"></div>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/conservateur.js') }}" defer></script>
+{% endblock %}

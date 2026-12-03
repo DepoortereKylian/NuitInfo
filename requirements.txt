@@ -1,0 +1,6 @@
+Flask>=3.0
+Flask-Session>=0.8
+cachelib>=0.13
+anthropic>=0.40
+python-dotenv>=1.0
+pytest>=8.0

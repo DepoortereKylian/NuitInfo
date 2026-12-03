@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Demande trop volumineuse — Musée 2046{% endblock %}
+{% block content %}
+<section class="not-found">
+    <p class="eyebrow">DEMANDE TROP LONGUE</p>
+    <h1>Gardons la visite légère</h1>
+    <p>Le musée n’a pas pu lire cette demande. Réduis le contenu et réessaie.</p>
+    <a class="button button-primary" href="{{ url_for('museum.accueil') }}">Retour au musée</a>
+</section>
+{% endblock %}

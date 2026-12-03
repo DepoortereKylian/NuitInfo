@@ -1,0 +1,30 @@
+[
+  {
+    "id": "sante",
+    "nom": "Santé",
+    "emoji": "🧬",
+    "description": "Des idées qui soignent mieux, préviennent les maladies et rendent les soins accessibles à toutes et tous.",
+    "interets": ["soins", "biologie", "bien-etre"]
+  },
+  {
+    "id": "energie-climat",
+    "nom": "Énergie & Climat",
+    "emoji": "🌱",
+    "description": "Des solutions collectives pour une énergie propre, des villes vivables et un climat mieux protégé.",
+    "interets": ["climat", "energie", "nature"]
+  },
+  {
+    "id": "espace",
+    "nom": "Espace",
+    "emoji": "🪐",
+    "description": "Des découvertes qui ouvrent l’espace à la science, à la coopération et à la vie.",
+    "interets": ["astronomie", "exploration", "science"]
+  },
+  {
+    "id": "ia-societe",
+    "nom": "IA & Société",
+    "emoji": "🤖",
+    "description": "Des outils intelligents conçus avec les humains, pour partager le savoir et prendre soin du vivant.",
+    "interets": ["intelligence artificielle", "culture", "societe"]
+  }
+]

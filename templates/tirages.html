@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Salle des Tirages — Musée 2046{% endblock %}
+{% block content %}
+<header class="page-heading draw-heading">
+    <p class="eyebrow">HASARD, CURIOSITÉ ET DÉCOUVERTES</p>
+    <h1>La Salle des Tirages</h1>
+    <p>Aligne trois symboles pour découvrir une invention. Un tirage sans alignement donne un fragment ; cinq fragments débloquent une carte commune.</p>
+    <p class="responsible-play">Jetons fictifs, aucun argent réel. Tu peux explorer le musée sans miser.</p>
+</header>
+
+<section class="draw-machine" aria-labelledby="machine-titre">
+    <h2 id="machine-titre" class="sr-only">Machine à inventions</h2>
+    <div id="rouleaux" class="reels" role="group" aria-label="Trois rouleaux">
+        {% for index in range(3) %}
+        <span class="reel" aria-label="Rouleau {{ index + 1 }}">❔</span>
+        {% endfor %}
+    </div>
+    <form id="spin-form" class="draw-controls">
+        <div class="bet-control">
+            <label for="mise">Mise en jetons fictifs</label>
+            <div class="bet-input-wrap">
+                <span aria-hidden="true">🪙</span>
+                <input id="mise" name="mise" type="number" min="1" max="{{ jetons }}" step="1" value="1" required>
+            </div>
+        </div>
+        <button id="spin-button" class="button button-primary" type="submit">Lancer un tirage</button>
+    </form>
+    <p class="fragment-count">Fragments : <output id="fragments">{{ session.get("fragments", 0) }}</output> / 5</p>
+    <div id="tirage-result" class="live-panel draw-result" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="carte-tiree" class="drawn-card-slot" aria-live="polite"></div>
+</section>
+
+<section class="section-block" aria-labelledby="symboles-titre">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">SYMBOLES DU MUSÉE</p>
+            <h2 id="symboles-titre">Les rouleaux racontent une salle ou une rareté</h2>
+        </div>
+    </div>
+    <ul class="symbol-legend">
+        {% for symbole, details in symboles.items() %}
+        <li><span aria-hidden="true">{{ details.emoji }}</span><span>{{ details.nom }}</span><small>×{{ details.multiplicateur }}</small></li>
+        {% endfor %}
+    </ul>
+</section>
+
+<section class="guide-panel quiz-panel" aria-labelledby="quiz-titre">
+    <div class="guide-avatar" aria-hidden="true">🧑‍🚀</div>
+    <div class="quiz-content">
+        <p class="eyebrow">VRAI OU FAUX · SOUVENIR DU FUTUR</p>
+        <h2 id="quiz-titre">Le Conservateur bluffe parfois</h2>
+        <p class="curator-line">{{ replique }}</p>
+        <p>Écoute une affirmation sur une invention du musée ou une invention imaginée. Une bonne réponse rapporte 10 jetons.</p>
+        <button id="quiz-start" class="button button-secondary" type="button">Jouer au quiz</button>
+        <div id="quiz-play" hidden>
+            <p id="quiz-question" class="quiz-question"></p>
+            <div class="quiz-actions">
+                <button class="button button-secondary" type="button" data-quiz-answer="true">Vrai</button>
+                <button class="button button-secondary" type="button" data-quiz-answer="false">Faux</button>
+            </div>
+        </div>
+        <div id="quiz-result" class="live-panel" aria-live="polite" aria-atomic="true"></div>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/tirages.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/conservateur.js') }}" defer></script>
+{% endblock %}

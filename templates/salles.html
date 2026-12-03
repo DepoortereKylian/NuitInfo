@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Les salles — Musée 2046{% endblock %}
+{% block content %}
+<header class="page-heading">
+    <p class="eyebrow">COLLECTION PERMANENTE</p>
+    <h1>Les salles du musée</h1>
+    <p>Chaque salle célèbre des idées qui améliorent la vie et ouvrent de nouvelles possibilités.</p>
+</header>
+<div class="room-grid">
+    {% for salle in salles %}
+    <a class="room-card" href="{{ url_for('museum.salle', salle_id=salle.id) }}">
+        <span class="room-emoji" aria-hidden="true">{{ salle.emoji }}</span>
+        <h2>{{ salle.nom }}</h2>
+        <p>{{ salle.description }}</p>
+        <span class="text-link">Découvrir <span aria-hidden="true">→</span></span>
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}
