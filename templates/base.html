@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Mon Site{% endblock %}</title>
+</head>
+<body>
+    <nav class="container">
+        <a href="{{ url_for('accueil') }}">Accueil</a>
+    </nav>
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>
