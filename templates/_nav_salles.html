@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <nav class="galerie-nav" aria-label="Salles du musée">
+      <a href="{{ url_for('accueil') }}">← Accueil</a>
+      {% for s in salles %}
+        <a href="{{ url_for('salle', slug=s.slug) }}"
+	  {% if s.slug == salle.slug %}aria-current="page"{% endif %}>
+          {{ s.nom_court }}
+	</a>
+      {% endfor %}
+    </nav>
+</body>
+</html>
+
+
+

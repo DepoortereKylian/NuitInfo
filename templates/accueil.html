@@ -1,6 +1,28 @@
 {%- extends "base.html" -%}
 {%- block title -%}Accueil{% endblock -%}
 {%- block content -%}
-    <h1>Bienvenue sur le site du musée</h1>
-    <p>Découvrez nos expositions et événements à venir.</p>
+    
+    <section class="hero">
+        <h1>Le futur a <span class="accent">déjà</span> eu lieu. Vous êtes en <span class="accent">retard</span>.</h1>
+        <p>Bienvenue dans les archives de demain : développées par une partie de l'équipe "Les redoublants"</p>
+    </section>
+    <section class="histoire">
+        <p>Vous consultez cette archive depuis le point Y, alors que tout ce qui s'y trouve a été scellé au point X. Puisque Y précède X, vous êtes officiellement un visiteur du passé observant la mémoire d'un avenir déjà clos. Ne touchez à rien : ce futur a déjà eu lieu sans vous.</p>
+    </section>
+    <section class="salles">
+        {% for salle in salles %}
+      <a class="salle-items"
+         href="{{ url_for('salle', slug=salle.slug) }}"
+         style="--accent: {{ salle.couleur }};">
+	    <span class="salle-num">{{ salle.numero }}</span>
+	    <span class="salle-nom">{{ salle.nom_court }}</span>
+      </a>
+    {% endfor %}
+      <a class="salle-items"
+         href="{{ url_for('credits') }}"
+         style="--accent: #e0be62;">
+	    <span class="salle-num">07</span>
+	    <span class="salle-nom">Crédits</span>
+      </a>
+    </section>
 {%- endblock -%}
