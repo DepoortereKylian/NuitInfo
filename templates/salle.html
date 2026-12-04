@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="{{ salle.slug }}" style="--pas-angle: -{{ '%.6f' | format(360 / (salle.oeuvres | length)) }}deg;">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Salle Énergies — Musée Virtuel 2006–2046</title>
-  <link rel="stylesheet" href="../static/css/energies_style.css">
-  <script src="../static/js/energies_script.js" defer></script>
+  <title>Salle {{ salle.theme_label }} — Musée Virtuel 2006–2046</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/themes.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/rotonde.css') }}">
+  <script src="{{ url_for('static', filename='js/rotonde.js') }}" defer></script>
 </head>
 <body>
   <header class="galerie-header">
     <div class="galerie-titre">
       <span>Musée 2006–2046 · Rotonde</span>
-      <h1>Énergies &amp; Transition</h1>
+      <h1>{{ salle.nom }}</h1>
     </div>
     {% include "_nav_salles.html" %}
   </header>
@@ -22,59 +23,30 @@
         <figure class="sol"></figure>
         <figure class="plafond"></figure>
 
-        <article class="tableau" style="--i: 1;">
+        {% for oeuvre in salle.oeuvres %}
+        <article class="tableau" style="--i: {{ loop.index }};">
           <figure>
-            <img src="../static/img/energies/photovoltaique.svg" alt="Découverte potentielle photovoltaïque">
+            <img src="{{ url_for('static', filename=oeuvre.img) }}" alt="{{ oeuvre.titre }}">
             <figcaption>
-              <h2>Découverte photovoltaïque</h2>
-              <p>Michael Grätzel · 2009</p>
+              <h2>{{ oeuvre.titre_court or oeuvre.titre }}</h2>
+              <p>{{ oeuvre.auteur_court or oeuvre.auteur }} · {{ oeuvre.annee }}</p>
             </figcaption>
           </figure>
         </article>
-
-        <article class="tableau" style="--i: 2;">
-          <figure>
-            <img src="../static/img/energies/led_bleues.svg" alt="Apparition des LED bleues">
-            <figcaption>
-              <h2>Apparition des LED bleues</h2>
-              <p>Akasaki, Amano &amp; Nakamura · 2014</p>
-            </figcaption>
-          </figure>
-        </article>
-
-        <article class="tableau" style="--i: 3;">
-          <figure>
-            <img src="../static/img/energies/powerwall.svg" alt="Batterie Powerwall">
-            <figcaption>
-              <h2>Batterie Powerwall</h2>
-              <p>Tesla · 2015</p>
-            </figcaption>
-          </figure>
-        </article>
-
-        <article class="tableau" style="--i: 4;">
-          <figure>
-            <img src="../static/img/energies/voiture_kryptonite.svg" alt="Voiture à kryptonite">
-            <figcaption>
-              <h2>Voiture à kryptonite</h2>
-              <p>Toyota · 2039</p>
-            </figcaption>
-          </figure>
-        </article>
+        {% endfor %}
       </section>
     </section>
   </main>
 
   <aside class="galerie-indication" aria-live="polite">
     <span>Défiler ou ← →</span>
-    <strong id="indicateur-position">01 / 04</strong>
+    <strong id="indicateur-position">01 / {{ '%02d' | format(salle.oeuvres | length) }}</strong>
   </aside>
 
   <section class="scroll-espace" aria-hidden="true">
+    {% for _ in salle.oeuvres %}
     <span class="cran"></span>
-    <span class="cran"></span>
-    <span class="cran"></span>
-    <span class="cran"></span>
+    {% endfor %}
   </section>
 
   <dialog id="fiche-oeuvre">
@@ -115,5 +87,7 @@
       <button id="btn-next" type="button">Suivante →</button>
     </footer>
   </dialog>
+
+  <script id="salle-data" type="application/json" data-static-url="{{ url_for('static', filename='') }}">{{ {"themeLabel": salle.theme_label, "oeuvres": salle.oeuvres} | tojson }}</script>
 </body>
 </html>

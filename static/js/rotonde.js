@@ -1,53 +1,18 @@
-const THEME_LABEL = "Géopolitique";
-
-const oeuvres = [
-  {
-    titre: "Sylvain Durif devient président de la galaxie",
-    auteur: "N/A",
-    annee: "2027",
-    domaine: "Diplomatie intergalactique",
-    epoque: "Prospective (2027–2046)",
-    img: "../static/img/geopolitique/sylvain_durif.svg",
-    desc: "Sylvain Durif, surnommé « l'Homme Vert », devient le dirigeant suprême de la galaxie après avoir été choisi par des civilisations extraterrestres. Il prend alors la tête d'une fédération intergalactique et impose une nouvelle organisation politique et spirituelle à travers l'univers."
-  },
-  {
-    titre: "Le taux de chômage des post-BUT atteint les 98 %",
-    auteur: "N/A",
-    annee: "2028",
-    domaine: "Société · Emploi",
-    epoque: "Prospective (2027–2046)",
-    img: "../static/img/geopolitique/chomage_but.svg",
-    desc: "Crise majeure de l'emploi touchant les diplômés de Bachelor Universitaire de Technologie (BUT). En raison de l'automatisation, de l'intelligence artificielle et du manque de recrutements, une grande partie des jeunes diplômés ne parvient plus à trouver un emploi correspondant à sa formation. Le taux de chômage atteint alors un niveau record de 98 %, provoquant une inquiétude dans l'enseignement supérieur."
-  },
-  {
-    titre: "Les États-Unis prennent le contrôle du monde financier",
-    auteur: "N/A",
-    annee: "2035",
-    domaine: "Économie mondiale",
-    epoque: "Prospective (2027–2046)",
-    img: "../static/img/geopolitique/finance_usa.svg",
-    desc: "Les États-Unis renforcent considérablement leur influence sur le système financier mondial grâce à la domination du dollar, au contrôle de grandes infrastructures financières et au développement de nouvelles technologies économiques. Cette situation leur permettrait d'exercer une influence majeure sur les échanges commerciaux, les banques et les marchés financiers internationaux."
-  },
-  {
-    titre: "Elon Musk se clone et envahit le monde",
-    auteur: "N/A",
-    annee: "2046",
-    domaine: "Pouvoir · Technocratie",
-    epoque: "Prospective (2027–2046)",
-    img: "../static/img/geopolitique/clones_musk.svg",
-    desc: "Grâce aux progrès du clonage humain et de l'intelligence artificielle, Elon Musk crée plusieurs clones de lui-même afin de multiplier ses capacités de direction et son influence mondiale. Ces clones prennent progressivement le contrôle de grandes entreprises, de technologies et d'infrastructures stratégiques, provoquant une crise mondiale du pouvoir."
-  }
-];
+const dataEl = document.querySelector("#salle-data");
+const STATIC_URL = dataEl?.dataset.staticUrl || "/static/";
+const { themeLabel: THEME_LABEL = "", oeuvres = [] } = dataEl
+  ? JSON.parse(dataEl.textContent)
+  : {};
 
 const rotonde = document.querySelector(".rotonde");
 const crans = document.querySelectorAll(".cran");
 const indicateurPosition = document.querySelector("#indicateur-position");
-const angleMax = ((oeuvres.length - 1) / oeuvres.length) * 360;
+const angleMax = oeuvres.length > 0 ? ((oeuvres.length - 1) / oeuvres.length) * 360 : 0;
 
 let indexActuel = 0;
 
 function updateRotonde() {
-  if (!rotonde) return;
+  if (!rotonde || oeuvres.length === 0) return;
 
   const max = document.documentElement.scrollHeight - window.innerHeight;
   const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
@@ -97,7 +62,7 @@ function afficherOeuvre(index) {
   const total = String(oeuvres.length).padStart(2, "0");
 
   ficheNumero.textContent = `${THEME_LABEL} · ${numero} / ${total}`;
-  ficheImg.src = oeuvre.img;
+  ficheImg.src = STATIC_URL + oeuvre.img;
   ficheImg.alt = oeuvre.titre;
   ficheTitre.textContent = oeuvre.titre;
   ficheAuteur.textContent = oeuvre.auteur;
@@ -152,6 +117,8 @@ modale?.addEventListener("click", (event) => {
 });
 
 window.addEventListener("keydown", (event) => {
+  if (oeuvres.length === 0) return;
+
   if (event.key === "ArrowRight") {
     event.preventDefault();
     const suivant = (indexActuel + 1) % oeuvres.length;

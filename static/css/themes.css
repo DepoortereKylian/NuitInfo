@@ -1,0 +1,305 @@
+/* Variables communes à toutes les rotondes */
+:root {
+  --cadre-reflet-interieur: rgba(255, 255, 255, 0.05);
+  --cadre-reflet-interieur-survol: rgba(255, 255, 255, 0.09);
+  --cartel-bordure: rgba(255, 255, 255, 0.09);
+  --cartel-reflet-haut: rgba(255, 255, 255, 0.04);
+  --cartel-separateur: rgba(255, 255, 255, 0.1);
+  --hud-bordure: rgba(255, 255, 255, 0.1);
+  --modale-separateur: rgba(255, 255, 255, 0.09);
+  --bouton-bordure: rgba(255, 255, 255, 0.14);
+
+  --ombre-douce: rgba(0, 0, 0, 0.66);
+  --ombre-moyenne: rgba(0, 0, 0, 0.72);
+  --ombre-survol: rgba(0, 0, 0, 0.78);
+  --ombre-forte: rgba(0, 0, 0, 0.84);
+  --ombre-tres-forte: rgba(0, 0, 0, 0.9);
+}
+
+/* Palette Chimie — Ardoise de laboratoire & Vert sauge minéral */
+:root[data-theme="chimie"] {
+  --fond-page: #0c0f0e;
+  --scene-centre: #1d2421;
+  --scene-milieu: #0f1311;
+  --scene-bord: #070908;
+  --sol-centre: #242c29;
+  --sol-milieu: #131816;
+  --sol-bord: #090c0b;
+  --plafond-verriere: rgba(232, 240, 235, 0.14);
+  --plafond-milieu: #151a18;
+  --plafond-bord: #0a0d0c;
+  --fond-toile-clair: #1a201d;
+  --fond-toile-moyen: #111513;
+  --fond-toile-sombre: #0c0f0e;
+
+  --texte-principal: #eceee9;
+  --texte-secondaire: #b0b8b4;
+  --texte-discret: #7e8783;
+  --accent-theme: #7e998b;
+  --accent-theme-clair: #a9c2b5;
+
+  --cadre-bordure: rgba(142, 170, 155, 0.45);
+  --cadre-bordure-survol: rgba(182, 206, 193, 0.78);
+  --cadre-moulure: #171b19;
+  --cadre-moulure-survol: #1c221f;
+  --cadre-creux-interieur: #080a09;
+  --cadre-halo-survol: rgba(142, 170, 155, 0.13);
+
+  --cartel-fond-haut: rgba(20, 24, 22, 0.94);
+  --cartel-fond-bas: rgba(13, 16, 15, 0.97);
+  --cartel-bordure-survol: rgba(142, 170, 155, 0.36);
+  --cartel-halo-survol: rgba(142, 170, 155, 0.08);
+
+  --hud-fond: rgba(14, 18, 16, 0.82);
+  --hud-actif-fond: rgba(142, 170, 155, 0.14);
+
+  --modale-fond: #111513;
+  --modale-fond-cadre: #161b18;
+  --modale-voile: rgba(5, 7, 6, 0.82);
+  --modale-bordure: rgba(142, 170, 155, 0.28);
+  --modale-cadre-bordure: rgba(142, 170, 155, 0.42);
+  --bouton-fond: #171c19;
+  --bouton-fond-survol: #202723;
+  --bouton-fermer-survol: #1b211e;
+  --bouton-bordure-survol: rgba(142, 170, 155, 0.5);
+}
+
+/* Palette Énergies — Basalte chaud, Ocre & Laiton brossé */
+:root[data-theme="energies"] {
+  --fond-page: #0e0d0b;
+  --scene-centre: #24201a;
+  --scene-milieu: #13110e;
+  --scene-bord: #080706;
+  --sol-centre: #2c2720;
+  --sol-milieu: #171410;
+  --sol-bord: #0b0a08;
+  --plafond-verriere: rgba(255, 245, 224, 0.16);
+  --plafond-milieu: #1a1713;
+  --plafond-bord: #0c0b09;
+  --fond-toile-clair: #211d18;
+  --fond-toile-moyen: #14120f;
+  --fond-toile-sombre: #0f0d0b;
+
+  --texte-principal: #f0ece3;
+  --texte-secondaire: #bfb8aa;
+  --texte-discret: #8e8679;
+  --accent-theme: #a68f68;
+  --accent-theme-clair: #cbb690;
+
+  --cadre-bordure: rgba(186, 160, 114, 0.46);
+  --cadre-bordure-survol: rgba(218, 196, 154, 0.8);
+  --cadre-moulure: #1b1814;
+  --cadre-moulure-survol: #221e19;
+  --cadre-creux-interieur: #0a0907;
+  --cadre-halo-survol: rgba(186, 160, 114, 0.14);
+
+  --cartel-fond-haut: rgba(24, 21, 18, 0.94);
+  --cartel-fond-bas: rgba(15, 13, 11, 0.97);
+  --cartel-bordure-survol: rgba(186, 160, 114, 0.36);
+  --cartel-halo-survol: rgba(186, 160, 114, 0.08);
+
+  --hud-fond: rgba(18, 16, 13, 0.82);
+  --hud-actif-fond: rgba(186, 160, 114, 0.14);
+
+  --modale-fond: #14120f;
+  --modale-fond-cadre: #1a1713;
+  --modale-voile: rgba(6, 5, 4, 0.82);
+  --modale-bordure: rgba(186, 160, 114, 0.28);
+  --modale-cadre-bordure: rgba(186, 160, 114, 0.42);
+  --bouton-fond: #1b1814;
+  --bouton-fond-survol: #26211c;
+  --bouton-fermer-survol: #201c17;
+  --bouton-bordure-survol: rgba(186, 160, 114, 0.5);
+}
+
+/* Palette Espace — Observatoire Bleu de Prusse mat & Argent pâle */
+:root[data-theme="espace"] {
+  --fond-page: #0a0c10;
+  --scene-centre: #191e29;
+  --scene-milieu: #0d1017;
+  --scene-bord: #06070a;
+  --sol-centre: #202633;
+  --sol-milieu: #11151d;
+  --sol-bord: #080a0e;
+  --plafond-verriere: rgba(226, 234, 248, 0.14);
+  --plafond-milieu: #141821;
+  --plafond-bord: #090b0f;
+  --fond-toile-clair: #191d26;
+  --fond-toile-moyen: #10131a;
+  --fond-toile-sombre: #0b0d12;
+
+  --texte-principal: #ebedf2;
+  --texte-secondaire: #aeb5c4;
+  --texte-discret: #7d8596;
+  --accent-theme: #8090ad;
+  --accent-theme-clair: #b0bed6;
+
+  --cadre-bordure: rgba(146, 164, 194, 0.45);
+  --cadre-bordure-survol: rgba(188, 202, 224, 0.78);
+  --cadre-moulure: #151921;
+  --cadre-moulure-survol: #1b202a;
+  --cadre-creux-interieur: #08090d;
+  --cadre-halo-survol: rgba(146, 164, 194, 0.13);
+
+  --cartel-fond-haut: rgba(19, 22, 30, 0.94);
+  --cartel-fond-bas: rgba(12, 14, 20, 0.97);
+  --cartel-bordure-survol: rgba(146, 164, 194, 0.36);
+  --cartel-halo-survol: rgba(146, 164, 194, 0.08);
+
+  --hud-fond: rgba(13, 16, 23, 0.82);
+  --hud-actif-fond: rgba(146, 164, 194, 0.14);
+
+  --modale-fond: #10131a;
+  --modale-fond-cadre: #151922;
+  --modale-voile: rgba(5, 6, 10, 0.82);
+  --modale-bordure: rgba(146, 164, 194, 0.28);
+  --modale-cadre-bordure: rgba(146, 164, 194, 0.42);
+  --bouton-fond: #161a23;
+  --bouton-fond-survol: #1f2532;
+  --bouton-fermer-survol: #1a1f2a;
+  --bouton-bordure-survol: rgba(146, 164, 194, 0.5);
+}
+
+/* Palette Géopolitique — Lie-de-vin sourd, Noyer sombre & Grège */
+:root[data-theme="geopolitique"] {
+  --fond-page: #100c0d;
+  --scene-centre: #241b1d;
+  --scene-milieu: #130e10;
+  --scene-bord: #080607;
+  --sol-centre: #2b2023;
+  --sol-milieu: #171113;
+  --sol-bord: #0b0809;
+  --plafond-verriere: rgba(248, 236, 230, 0.14);
+  --plafond-milieu: #1a1416;
+  --plafond-bord: #0c090a;
+  --fond-toile-clair: #21191b;
+  --fond-toile-moyen: #140f11;
+  --fond-toile-sombre: #0f0b0c;
+
+  --texte-principal: #f0eae7;
+  --texte-secondaire: #bfb3b0;
+  --texte-discret: #8e807e;
+  --accent-theme: #a17070;
+  --accent-theme-clair: #c79b9b;
+
+  --cadre-bordure: rgba(176, 126, 126, 0.45);
+  --cadre-bordure-survol: rgba(208, 166, 166, 0.78);
+  --cadre-moulure: #1b1517;
+  --cadre-moulure-survol: #221a1d;
+  --cadre-creux-interieur: #0a0708;
+  --cadre-halo-survol: rgba(176, 126, 126, 0.13);
+
+  --cartel-fond-haut: rgba(24, 19, 20, 0.94);
+  --cartel-fond-bas: rgba(15, 11, 12, 0.97);
+  --cartel-bordure-survol: rgba(176, 126, 126, 0.36);
+  --cartel-halo-survol: rgba(176, 126, 126, 0.08);
+
+  --hud-fond: rgba(18, 14, 15, 0.82);
+  --hud-actif-fond: rgba(176, 126, 126, 0.14);
+
+  --modale-fond: #140f11;
+  --modale-fond-cadre: #1a1416;
+  --modale-voile: rgba(7, 4, 5, 0.82);
+  --modale-bordure: rgba(176, 126, 126, 0.28);
+  --modale-cadre-bordure: rgba(176, 126, 126, 0.42);
+  --bouton-fond: #1b1517;
+  --bouton-fond-survol: #261e21;
+  --bouton-fermer-survol: #20191b;
+  --bouton-bordure-survol: rgba(176, 126, 126, 0.5);
+}
+
+/* Palette Informatique — Béton brut, Anthracite & Bleu pétrole sourd */
+:root[data-theme="informatique"] {
+  --fond-page: #0b0d0e;
+  --scene-centre: #1b2226;
+  --scene-milieu: #0e1214;
+  --scene-bord: #060809;
+  --sol-centre: #222a2f;
+  --sol-milieu: #12171a;
+  --sol-bord: #090b0d;
+  --plafond-verriere: rgba(230, 238, 242, 0.14);
+  --plafond-milieu: #14191c;
+  --plafond-bord: #090c0d;
+  --fond-toile-clair: #191f22;
+  --fond-toile-moyen: #101417;
+  --fond-toile-sombre: #0b0e10;
+
+  --texte-principal: #eceff0;
+  --texte-secondaire: #aeb7bc;
+  --texte-discret: #7c878c;
+  --accent-theme: #718f9c;
+  --accent-theme-clair: #a1bcc7;
+
+  --cadre-bordure: rgba(132, 162, 174, 0.45);
+  --cadre-bordure-survol: rgba(172, 198, 208, 0.78);
+  --cadre-moulure: #151a1d;
+  --cadre-moulure-survol: #1b2226;
+  --cadre-creux-interieur: #080a0b;
+  --cadre-halo-survol: rgba(132, 162, 174, 0.13);
+
+  --cartel-fond-haut: rgba(19, 23, 26, 0.94);
+  --cartel-fond-bas: rgba(12, 15, 17, 0.97);
+  --cartel-bordure-survol: rgba(132, 162, 174, 0.36);
+  --cartel-halo-survol: rgba(132, 162, 174, 0.08);
+
+  --hud-fond: rgba(13, 17, 19, 0.82);
+  --hud-actif-fond: rgba(132, 162, 174, 0.14);
+
+  --modale-fond: #101417;
+  --modale-fond-cadre: #151a1e;
+  --modale-voile: rgba(5, 7, 8, 0.82);
+  --modale-bordure: rgba(132, 162, 174, 0.28);
+  --modale-cadre-bordure: rgba(132, 162, 174, 0.42);
+  --bouton-fond: #161b1f;
+  --bouton-fond-survol: #1f272c;
+  --bouton-fermer-survol: #1a2125;
+  --bouton-bordure-survol: rgba(132, 162, 174, 0.5);
+}
+
+/* Palette Mécanique & Physique — Fonte brute, Acier fumé & Cuivre patiné */
+:root[data-theme="mecanique_physique"] {
+  --fond-page: #0d0c0b;
+  --scene-centre: #221d1a;
+  --scene-milieu: #12100f;
+  --scene-bord: #070606;
+  --sol-centre: #2a2420;
+  --sol-milieu: #161311;
+  --sol-bord: #0a0908;
+  --plafond-verriere: rgba(248, 238, 224, 0.14);
+  --plafond-milieu: #191614;
+  --plafond-bord: #0c0a09;
+  --fond-toile-clair: #201c19;
+  --fond-toile-moyen: #141110;
+  --fond-toile-sombre: #0e0c0b;
+
+  --texte-principal: #efebe6;
+  --texte-secondaire: #bdb5ac;
+  --texte-discret: #8c837a;
+  --accent-theme: #a17a60;
+  --accent-theme-clair: #c7a389;
+
+  --cadre-bordure: rgba(178, 138, 110, 0.46);
+  --cadre-bordure-survol: rgba(210, 176, 152, 0.8);
+  --cadre-moulure: #1a1715;
+  --cadre-moulure-survol: #211d1a;
+  --cadre-creux-interieur: #090807;
+  --cadre-halo-survol: rgba(178, 138, 110, 0.13);
+
+  --cartel-fond-haut: rgba(23, 20, 18, 0.94);
+  --cartel-fond-bas: rgba(14, 12, 11, 0.97);
+  --cartel-bordure-survol: rgba(178, 138, 110, 0.36);
+  --cartel-halo-survol: rgba(178, 138, 110, 0.08);
+
+  --hud-fond: rgba(17, 15, 13, 0.82);
+  --hud-actif-fond: rgba(178, 138, 110, 0.14);
+
+  --modale-fond: #131110;
+  --modale-fond-cadre: #191614;
+  --modale-voile: rgba(6, 5, 4, 0.82);
+  --modale-bordure: rgba(178, 138, 110, 0.28);
+  --modale-cadre-bordure: rgba(178, 138, 110, 0.42);
+  --bouton-fond: #1a1715;
+  --bouton-fond-survol: #25201d;
+  --bouton-fermer-survol: #1f1b18;
+  --bouton-bordure-survol: rgba(178, 138, 110, 0.5);
+}

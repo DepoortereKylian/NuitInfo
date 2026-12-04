@@ -13,7 +13,7 @@ def accueil():
 def salle(slug):
     for salle in SALLES:
         if salle['slug'] == slug:
-            return render_template(salle['template'], salle=salle, salles = SALLES) 
+            return render_template('salle.html', salle=salle, salles=SALLES)
     abort(404)
 
 @app.route('/credits')
