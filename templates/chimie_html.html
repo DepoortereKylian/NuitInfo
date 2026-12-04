@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salle Chimie — Musée Virtuel 2006–2046</title>
+  <link rel="stylesheet" href="../static/css/chimie_style.css">
+  <script src="../static/js/chimie_script.js" defer></script>
+</head>
+<body>
+  <header class="galerie-header">
+    <div class="galerie-titre">
+      <span>Musée 2006–2046 · Rotonde</span>
+      <h1>Chimie &amp; Biotechnologie</h1>
+    </div>
+    <nav class="galerie-nav" aria-label="Salles du musée">
+      <a href="chimie_html.html" aria-current="page">Chimie</a>
+      <a href="energies_html.html">Énergies</a>
+      <a href="espace_html.html">Espace</a>
+      <a href="geopolitique_html.html">Géopolitique</a>
+      <a href="informatique_html.html">Informatique</a>
+      <a href="mecanique_physique_html.html">Mécanique</a>
+    </nav>
+  </header>
+
+  <main class="scene">
+    <section class="camera">
+      <section class="rotonde">
+        <figure class="sol"></figure>
+        <figure class="plafond"></figure>
+
+        <article class="tableau" style="--i: 1;">
+          <figure>
+            <img src="../static/img/chimie/crispr.svg" alt="CRISPR-Cas9">
+            <figcaption>
+              <h2>CRISPR-Cas9</h2>
+              <p>Emmanuelle Charpentier &amp; Jennifer Doudna · 2012</p>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="tableau" style="--i: 2;">
+          <figure>
+            <img src="../static/img/chimie/vaccin_arn.svg" alt="Vaccin ARN">
+            <figcaption>
+              <h2>Vaccin ARN</h2>
+              <p>BioNTech et Moderna · 2020</p>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="tableau" style="--i: 3;">
+          <figure>
+            <img src="../static/img/chimie/capture_co2.svg" alt="Capture de CO2 dans l'air">
+            <figcaption>
+              <h2>Capture de CO2 dans l'air</h2>
+              <p>Direct Air Capture · 2021</p>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="tableau" style="--i: 4;">
+          <figure>
+            <img src="../static/img/chimie/clonage_humain.svg" alt="Possibilité de cloner des êtres humains">
+            <figcaption>
+              <h2>Clonage d'êtres humains</h2>
+              <p>Ian Wilmut · 2030</p>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="tableau" style="--i: 5;">
+          <figure>
+            <img src="../static/img/chimie/especes_disparues.svg" alt="Réapparition des espèces disparues à l'aide du clonage">
+            <figcaption>
+              <h2>Réapparition des espèces disparues</h2>
+              <p>George Church · 2031</p>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="tableau" style="--i: 6;">
+          <figure>
+            <img src="../static/img/chimie/mutation_humaine.svg" alt="Mutation possible sur des êtres humains">
+            <figcaption>
+              <h2>Mutations sur des êtres humains</h2>
+              <p>Jennifer Doudna · 2040</p>
+            </figcaption>
+          </figure>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <aside class="galerie-indication" aria-live="polite">
+    <span>Défiler ou ← →</span>
+    <strong id="indicateur-position">01 / 06</strong>
+  </aside>
+
+  <section class="scroll-espace" aria-hidden="true">
+    <span class="cran"></span>
+    <span class="cran"></span>
+    <span class="cran"></span>
+    <span class="cran"></span>
+    <span class="cran"></span>
+    <span class="cran"></span>
+  </section>
+
+  <dialog id="fiche-oeuvre">
+    <header>
+      <span id="fiche-numero"></span>
+      <button id="fermer" type="button" aria-label="Fermer">✕</button>
+    </header>
+
+    <figure>
+      <img id="fiche-img" src="" alt="">
+    </figure>
+
+    <section>
+      <h2 id="fiche-titre"></h2>
+      <dl>
+        <div>
+          <dt>Auteur</dt>
+          <dd id="fiche-auteur"></dd>
+        </div>
+        <div>
+          <dt>Année</dt>
+          <dd id="fiche-annee"></dd>
+        </div>
+        <div>
+          <dt>Domaine</dt>
+          <dd id="fiche-domaine"></dd>
+        </div>
+        <div>
+          <dt>Époque</dt>
+          <dd id="fiche-epoque"></dd>
+        </div>
+      </dl>
+      <p id="fiche-desc"></p>
+    </section>
+
+    <footer>
+      <button id="btn-prev" type="button">← Précédente</button>
+      <button id="btn-next" type="button">Suivante →</button>
+    </footer>
+  </dialog>
+</body>
+</html>

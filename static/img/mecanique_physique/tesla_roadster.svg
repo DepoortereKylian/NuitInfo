@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#211d1a"/>
+      <stop offset="100%" stop-color="#141110"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <rect x="20" y="20" width="360" height="460" fill="none" stroke="#a17a60" stroke-opacity="0.28" stroke-width="1"/>
+  <text x="36" y="54" fill="#a17a60" font-family="system-ui, sans-serif" font-size="12" letter-spacing="3" opacity="0.9">MECANIQUE PHYSIQUE · 02</text>
+  <text x="364" y="54" text-anchor="end" fill="#c7a389" font-family="Georgia, serif" font-size="14" opacity="0.85">2026</text>
+  
+        <g fill="none" stroke="#a17a60" stroke-width="2.8" stroke-linecap="round">
+          <path d="M88 278 C115 235, 165 210, 225 215 C265 218, 295 245, 312 272 L292 282 H105 Z" fill="#382f2a" fill-opacity="0.45" stroke="#c7a389"/>
+          <circle cx="145" cy="285" r="22" fill="#171211" stroke="#a17a60" stroke-width="3"/>
+          <circle cx="262" cy="285" r="22" fill="#171211" stroke="#a17a60" stroke-width="3"/>
+          <path d="M95 190 Q200 165 305 195" stroke="#a17a60" stroke-dasharray="8 6" opacity="0.6"/>
+          <path d="M110 165 Q200 145 290 170" stroke="#c7a389" stroke-dasharray="6 8" opacity="0.45"/>
+        </g>
+  <line x1="48" y1="422" x2="352" y2="422" stroke="#a17a60" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="200" y="454" text-anchor="middle" fill="#efebe6" font-family="Georgia, serif" font-size="17" letter-spacing="0.8">Tesla Roadster</text>
+</svg>

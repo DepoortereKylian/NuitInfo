@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rotonde Obscura — Musée Virtuel d'Art Contemporain</title>
+  <link rel="stylesheet" href="../static/css/carrousels.css">
+  <script src="../static/js/carrousels.js" defer></script>
+</head>
+<body>
+  <main class="scene">
+    <section class="camera">
+      <section class="rotonde">
+        <figure class="sol"></figure>
+        <figure class="plafond"></figure>
+        <article class="tableau" style="--i: 1;">
+          <figure>
+            <img src="images/oeuvre-1.jpg" alt="Titre de l'œuvre 1">
+            <figcaption>
+              <h2>Titre de l'œuvre 1</h2>
+              <p>Artiste · Année</p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="tableau" style="--i: 2;">
+          <figure>
+            <img src="images/oeuvre-1.jpg" alt="Titre de l'œuvre 2">
+            <figcaption>
+              <h2>Titre de l'œuvre 2</h2>
+              <p>Artiste · Année</p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="tableau" style="--i: 3;">
+          <figure>
+            <img src="images/oeuvre-1.jpg" alt="Titre de l'œuvre 3">
+            <figcaption>
+              <h2>Titre de l'œuvre 3</h2>
+              <p>Artiste · Année</p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="tableau" style="--i: 4;">
+          <figure>
+            <img src="images/oeuvre-1.jpg" alt="Titre de l'œuvre 4">
+            <figcaption>
+              <h2>Titre de l'œuvre 4</h2>
+              <p>Artiste · Année</p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="tableau" style="--i: 5;">
+          <figure>
+            <img src="images/oeuvre-1.jpg" alt="Titre de l'œuvre 5">
+            <figcaption>
+              <h2>Titre de l'œuvre 5</h2>
+              <p>Artiste · Année</p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="tableau" style="--i: 6;">
+          <figure>
+            <img src="images/oeuvre-1.jpg" alt="Titre de l'œuvre 6">
+            <figcaption>
+              <h2>Titre de l'œuvre 6</h2>
+              <p>Artiste · Année</p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="tableau" style="--i: 7;">
+          <figure>
+            <img src="images/oeuvre-1.jpg" alt="Titre de l'œuvre 7">
+            <figcaption>
+              <h2>Titre de l'œuvre 7</h2>
+              <p>Artiste · Année</p>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="tableau" style="--i: 8;">
+          <figure>
+            <img src="images/oeuvre-1.jpg" alt="Titre de l'œuvre 8">
+            <figcaption>
+              <h2>Titre de l'œuvre 8</h2>
+              <p>Artiste · Année</p>
+            </figcaption>
+          </figure>
+        </article>
+      </section>
+    </section>
+  </main>
+  <section class="scroll-espace">
+    <span class="cran"></span>
+    <span class="cran"></span>
+    <span class="cran"></span>
+    <span class="cran"></span>
+    <span class="cran"></span>
+    <span class="cran"></span>
+    <span class="cran"></span>
+    <span class="cran"></span>
+  </section>
+
+  <dialog id="fiche-oeuvre">
+    <header>
+      <span id="fiche-numero"></span>
+      <button id="fermer" type="button" aria-label="Fermer">✕</button>
+    </header>
+
+    <figure>
+      <img id="fiche-img" src="" alt="">
+    </figure>
+
+    <section>
+      <h2 id="fiche-titre"></h2>
+      <dl>
+        <div>
+          <dt>Artiste</dt>
+          <dd id="fiche-artiste"></dd>
+        </div>
+        <div>
+          <dt>Année</dt>
+          <dd id="fiche-annee"></dd>
+        </div>
+        <div>
+          <dt>Technique</dt>
+          <dd id="fiche-technique"></dd>
+        </div>
+        <div>
+          <dt>Dimensions</dt>
+          <dd id="fiche-dim"></dd>
+        </div>
+      </dl>
+      <p id="fiche-desc"></p>
+    </section>
+
+    <footer>
+      <button id="btn-prev" type="button">← Précédente</button>
+      <button id="btn-next" type="button">Suivante →</button>
+    </footer>
+  </dialog>
+</body>
+</html>

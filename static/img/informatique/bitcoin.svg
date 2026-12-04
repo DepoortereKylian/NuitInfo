@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b2226"/>
+      <stop offset="100%" stop-color="#101417"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <rect x="20" y="20" width="360" height="460" fill="none" stroke="#718f9c" stroke-opacity="0.28" stroke-width="1"/>
+  <text x="36" y="54" fill="#718f9c" font-family="system-ui, sans-serif" font-size="12" letter-spacing="3" opacity="0.9">INFORMATIQUE · 01</text>
+  <text x="364" y="54" text-anchor="end" fill="#a1bcc7" font-family="Georgia, serif" font-size="14" opacity="0.85">2009</text>
+  
+        <g fill="none" stroke="#718f9c" stroke-width="2.5">
+          <rect x="100" y="160" width="66" height="66" rx="6" fill="#2b363c" fill-opacity="0.4" stroke="#a1bcc7"/>
+          <rect x="234" y="160" width="66" height="66" rx="6" fill="#2b363c" fill-opacity="0.4" stroke="#718f9c"/>
+          <rect x="167" y="268" width="66" height="66" rx="6" fill="#2b363c" fill-opacity="0.5" stroke="#a1bcc7"/>
+          <line x1="166" y1="193" x2="234" y2="193" stroke="#a1bcc7" stroke-width="3"/>
+          <line x1="145" y1="226" x2="180" y2="268"/>
+          <line x1="255" y1="226" x2="220" y2="268"/>
+          <text x="200" y="311" text-anchor="middle" fill="#a1bcc7" font-size="28" font-family="monospace">₿</text>
+        </g>
+  <line x1="48" y1="422" x2="352" y2="422" stroke="#718f9c" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="200" y="454" text-anchor="middle" fill="#eceff0" font-family="Georgia, serif" font-size="17" letter-spacing="0.8">Bitcoin</text>
+</svg>

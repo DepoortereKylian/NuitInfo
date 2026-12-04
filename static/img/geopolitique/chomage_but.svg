@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#221a1d"/>
+      <stop offset="100%" stop-color="#140f11"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <rect x="20" y="20" width="360" height="460" fill="none" stroke="#a17070" stroke-opacity="0.28" stroke-width="1"/>
+  <text x="36" y="54" fill="#a17070" font-family="system-ui, sans-serif" font-size="12" letter-spacing="3" opacity="0.9">GEOPOLITIQUE · 02</text>
+  <text x="364" y="54" text-anchor="end" fill="#c79b9b" font-family="Georgia, serif" font-size="14" opacity="0.85">2028</text>
+  
+        <g fill="none" stroke="#a17070" stroke-width="2.5">
+          <polyline points="95,140 95,345 310,345" stroke="#3a2a2d" stroke-width="2.5"/>
+          <polyline points="110,320 155,300 195,275 235,210 290,145" stroke="#c79b9b" stroke-width="4"/>
+          <circle cx="290" cy="145" r="9" fill="#c79b9b"/>
+          <text x="200" y="295" text-anchor="middle" fill="#a17070" font-size="38" font-family="Georgia,serif" opacity="0.85">98%</text>
+        </g>
+  <line x1="48" y1="422" x2="352" y2="422" stroke="#a17070" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="200" y="454" text-anchor="middle" fill="#f0eae7" font-family="Georgia, serif" font-size="17" letter-spacing="0.8">Crise Post-BUT 98%</text>
+</svg>

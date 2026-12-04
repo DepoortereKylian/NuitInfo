@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#221e19"/>
+      <stop offset="100%" stop-color="#14120f"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <rect x="20" y="20" width="360" height="460" fill="none" stroke="#a68f68" stroke-opacity="0.28" stroke-width="1"/>
+  <text x="36" y="54" fill="#a68f68" font-family="system-ui, sans-serif" font-size="12" letter-spacing="3" opacity="0.9">ENERGIES · 02</text>
+  <text x="364" y="54" text-anchor="end" fill="#cbb690" font-family="Georgia, serif" font-size="14" opacity="0.85">2014</text>
+  
+        <g fill="none" stroke="#a68f68" stroke-width="2.2">
+          <circle cx="200" cy="215" r="88" stroke="#383127" opacity="0.55" stroke-dasharray="4 6"/>
+          <path d="M155 260 V195 A45 45 0 0 1 245 195 V260 Z" fill="#383127" fill-opacity="0.45" stroke="#cbb690" stroke-width="2.5"/>
+          <line x1="142" y1="260" x2="258" y2="260" stroke="#a68f68"/>
+          <line x1="180" y1="260" x2="180" y2="345"/><line x1="220" y1="260" x2="220" y2="330"/>
+          <path d="M200 110 V135 M120 145 L140 162 M280 145 L260 162" stroke="#cbb690" stroke-width="2"/>
+        </g>
+  <line x1="48" y1="422" x2="352" y2="422" stroke="#a68f68" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="200" y="454" text-anchor="middle" fill="#f0ece3" font-family="Georgia, serif" font-size="17" letter-spacing="0.8">LED Bleues</text>
+</svg>
