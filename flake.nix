@@ -22,6 +22,7 @@
           pythonEnv = pkgs.python3.withPackages (ps: with ps; [
             # Backend
             flask
+            gunicorn
             flask-sqlalchemy
             flask-migrate
 
