@@ -1,4 +1,42 @@
 {%- extends "base.html" -%}
 {%- block title -%}Crédits{% endblock -%}
 {%- block content -%}
+    <section class="hero">
+        <p class="eyebrow">Archive 07 · Crédits</p>
+        <h1>Les conservateurs du <span class="accent">Point X</span></h1>
+        <p>Projet réalisé par l'équipe « Les redoublants » durant la Nuit de l'Info.</p>
+    </section>
+
+    <section class="equipe">
+        <h2 class="section-titre">L'équipe</h2>
+        <div class="cartels-grille">
+            {% for m in membres %}
+            <article class="cartel">
+                <span class="cartel-num">{{ m.numero }}</span>
+                <h3>{{ m.nom }}</h3>
+                <p class="cartel-role">{{ m.role }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="fiche-technique">
+        <article class="bloc-info">
+            <h2>Technologies</h2>
+            <ul>
+                <li>Python &amp; Flask (Jinja2)</li>
+                <li>HTML5 &amp; CSS 3D</li>
+                <li>JavaScript Vanilla</li>
+                <li>Illustrations SVG</li>
+            </ul>
+        </article>
+
+        <article class="bloc-info">
+            <h2>Sources &amp; Documentation</h2>
+            <ul>
+                <li><a href="https://javascript.info/" target="_blank" rel="noopener">javascript.info</a></li>
+                <li><a href="https://laconsole.dev/cheatsheets/javascript" target="_blank" rel="noopener">laconsole.dev — Cheatsheet JavaScript</a></li>
+            </ul>
+        </article>
+    </section>
 {%- endblock -%}

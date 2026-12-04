@@ -119,3 +119,116 @@ nav.container {
     font-size: 1.05rem;
     font-weight: 600;
 }
+
+/* Page Crédits */
+.hero .eyebrow {
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.equipe {
+    margin-top: 48px;
+}
+
+.section-titre {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0 0 28px;
+}
+
+.cartels-grille {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.cartel {
+    flex: 0 1 300px;
+    background: #181c22;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    padding: 24px;
+    transition: border-color 0.25s, transform 0.25s;
+
+    &:hover {
+        border-color: var(--gold);
+        transform: translateY(-4px);
+    }
+
+    h3 {
+        margin: 8px 0 6px;
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--text);
+    }
+}
+
+.cartel-num {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+}
+
+.cartel-role {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+}
+
+.fiche-technique {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin: 64px 0 80px;
+}
+
+.bloc-info {
+    background: #181c22;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    padding: 28px;
+
+    h2 {
+        margin: 0 0 16px;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--gold);
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        color: var(--muted);
+    }
+
+    li::before {
+        content: "— ";
+        color: var(--gold);
+    }
+
+    a {
+        color: var(--text);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(224, 190, 98, 0.4);
+        transition: color 0.2s, border-color 0.2s;
+
+        &:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+    }
+}

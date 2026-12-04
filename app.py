@@ -1,5 +1,5 @@
 from flask import Flask, render_template, abort
-from donnees import SALLES
+from donnees import SALLES, PERSONNE
 
 app = Flask(__name__)
 
@@ -18,7 +18,7 @@ def salle(slug):
 
 @app.route('/credits')
 def credits():
-    return render_template('credits.html')
+    return render_template('credits.html', membres=PERSONNE)
     
 
 

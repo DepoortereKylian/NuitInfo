@@ -68,3 +68,32 @@ SALLES = [
         "template": "mecanique_physique_html.html",
     },
 ]
+
+PERSONNE = [
+    {
+        "numero": "01",
+        "nom": "Quefelec Neven",
+        "role": "Conception et réalisation",
+    },
+    {
+        "numero": "02",
+        "nom": "Depoortere Kylian",
+        "role": "Recherche et développement",
+    },
+    {
+        "numero": "03",
+        "nom": "Broussard Matthieu",
+        "role": "Recherche et realisation des textes",
+    },
+    {
+        "numero": "04",
+        "nom": "Desseneux-Auriol Florient",
+        "role": "Recherche et realisation d'ajouts non incorporés",
+    },
+    {
+        "numero": "05",
+        "nom": "Jusko Nathaniel",
+        "role": "Recherche et Développement",
+    },
+
+]
